@@ -1,5 +1,27 @@
+# HTTPS homepage redirect
+[[redirects]]
+  from = "https://tuneupplus.netlify.app"
+  to = "https://www.tuneupherbal.com"
+  status = 301
+  force = true
+
+# HTTPS all pages redirect
 [[redirects]]
   from = "https://tuneupplus.netlify.app/*"
+  to = "https://www.tuneupherbal.com/:splat"
+  status = 301
+  force = true
+
+# HTTP homepage redirect
+[[redirects]]
+  from = "http://tuneupplus.netlify.app"
+  to = "https://www.tuneupherbal.com"
+  status = 301
+  force = true
+
+# HTTP all pages redirect
+[[redirects]]
+  from = "http://tuneupplus.netlify.app/*"
   to = "https://www.tuneupherbal.com/:splat"
   status = 301
   force = true
