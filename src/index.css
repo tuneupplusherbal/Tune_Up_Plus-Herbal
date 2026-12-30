@@ -1,32 +1,82 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap');
 @import "tailwindcss";
 
 @theme {
-  --color-brand-green: #1a4d2e;
-  --color-brand-gold: #d4a743;
-  --color-brand-light-green: #e8f5e9;
-  --color-brand-light-gold: #f5e6b8;
-  --color-brand-dark: #333333;
+  --color-pharma-forest: #0f4c2f;
+  --color-pharma-deep: #0b3a24;
+  --color-pharma-green: #1e7a48;
+  --color-pharma-sage: #a9d9b4;
+  --color-pharma-mint: #f2f9f4;
+  --color-pharma-mint-soft: #e6f4ea;
+  --color-pharma-amber: #e0821e;
+  --color-pharma-amber-bright: #f09a2b;
+  --color-pharma-ink: #111b15;
+  --color-pharma-muted: #4b5c52;
+  --color-pharma-border: #dfece3;
 
-  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  /* Preserve old semantic tokens for compatibility */
+  --color-brand-green: #0f4c2f;
+  --color-brand-gold: #e0821e;
+  --color-brand-light-green: #e8f5e9;
+  --color-brand-light-gold: #fdf2e3;
+  --color-brand-dark: #111b15;
+
+  --font-display: 'Outfit', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   --font-urdu: 'Noto Nastaliq Urdu', serif;
 }
 
-/* Custom global overrides and premium calligraphy adjustments */
-body {
-  background-color: #fafdfb;
-  color: #333333;
-  font-family: var(--font-sans);
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: #ffffff;
+    color: var(--color-pharma-ink);
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
 }
 
 .font-urdu {
   font-family: var(--font-urdu), serif;
-  line-height: 2.2;
+  line-height: 2.15;
 }
 
-/* Custom keyframes & animations for SPA page transitions */
+.pharma-canvas {
+  background: linear-gradient(180deg, #ffffff 0%, #f5fbf7 42%, #eef7f1 100%);
+}
+
+.pharma-card-shadow {
+  box-shadow: 0 12px 32px -14px rgba(15, 76, 47, 0.14), 0 2px 6px -1px rgba(15, 76, 47, 0.05);
+}
+
+.pharma-card-shadow-hover {
+  box-shadow: 0 22px 46px -16px rgba(15, 76, 47, 0.22), 0 4px 12px -2px rgba(15, 76, 47, 0.08);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Lightweight GPU-only CSS 3D helpers (Zero WebGL, zero browser lag) */
+.perspective-stage {
+  perspective: 1100px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
 .animate-fadeIn {
-  animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: fadeIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 @keyframes fadeIn {
@@ -40,40 +90,137 @@ body {
   }
 }
 
-.brand-shimmer {
-  background: linear-gradient(90deg, #d4a743 0%, #f5e6b8 50%, #d4a743 100%);
-  background-size: 200% auto;
-  animation: shimmer 3s linear infinite;
-}
-
-@keyframes shimmer {
-  to {
-    background-position: 200% center;
-  }
-}
-
-/* Continuous shake/wiggle animation for order CTA buttons */
-.animate-cta-shake {
-  animation: ctaShake 2.2s infinite ease-in-out;
-}
-
-@keyframes ctaShake {
+@keyframes floatGentle {
   0%, 100% {
-    transform: scale(1) translateY(0);
-  }
-  10% {
-    transform: scale(1.02) translateY(-2px) rotate(-1.2deg);
-  }
-  20% {
-    transform: scale(1.04) translateY(-4px) rotate(1.2deg);
-  }
-  30% {
-    transform: scale(1.02) translateY(-2px) rotate(-1.2deg);
-  }
-  40% {
-    transform: scale(1.04) translateY(-4px) rotate(1.2deg);
+    transform: translate3d(0, 0, 0);
   }
   50% {
-    transform: scale(1) translateY(0) rotate(0deg);
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+.animate-float-gentle {
+  animation: floatGentle 5.5s ease-in-out infinite;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Gentle bounce every 5 seconds (pauses smoothly on hover) */
+@keyframes bounce5s {
+  0%, 82%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  86% {
+    transform: translate3d(0, -7px, 0);
+  }
+  90% {
+    transform: translate3d(0, 0, 0);
+  }
+  94% {
+    transform: translate3d(0, -3.5px, 0);
+  }
+  98% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-bounce-5s {
+  animation: bounce5s 5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-bounce-5s:hover {
+  animation-play-state: paused;
+}
+
+/* Subtle CTA attention pulse every 5 seconds */
+@keyframes ctaPulse5s {
+  0%, 80%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    box-shadow: 0 6px 18px -6px rgba(15, 76, 47, 0.32);
+  }
+  88% {
+    transform: translate3d(0, -2px, 0) scale(1.03);
+    box-shadow: 0 12px 26px -6px rgba(30, 122, 72, 0.42), 0 0 0 6px rgba(169, 217, 180, 0.28);
+  }
+  94% {
+    transform: translate3d(0, 0, 0) scale(1);
+    box-shadow: 0 6px 18px -6px rgba(15, 76, 47, 0.32);
+  }
+}
+
+.animate-cta-pulse-5s {
+  animation: ctaPulse5s 5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-cta-pulse-5s:hover {
+  animation-play-state: paused;
+}
+
+/* Smooth tactile hover for CTAs */
+.cta-hover {
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 220ms ease,
+    border-color 220ms ease;
+}
+
+.cta-hover:hover {
+  transform: translate3d(0, -2px, 0);
+  box-shadow: 0 12px 24px -10px rgba(15, 76, 47, 0.35);
+}
+
+.cta-hover:active {
+  transform: translate3d(0, 0, 0) scale(0.98);
+}
+
+/* Smooth hover lift for benefit & feature cards */
+.benefit-card-hover {
+  transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 280ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 280ms ease;
+}
+
+.benefit-card-hover:hover {
+  transform: translate3d(0, -5px, 0);
+  border-color: #9ed4ab;
+  box-shadow: 0 22px 44px -16px rgba(15, 76, 47, 0.22), 0 4px 12px -2px rgba(15, 76, 47, 0.08);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fadeIn,
+  .animate-fade-up,
+  .animate-float-gentle,
+  .animate-bounce-5s,
+  .animate-cta-pulse-5s {
+    animation: none !important;
+  }
+  .preserve-3d,
+  .cta-hover,
+  .benefit-card-hover {
+    transform: none !important;
+    transition: none !important;
   }
 }

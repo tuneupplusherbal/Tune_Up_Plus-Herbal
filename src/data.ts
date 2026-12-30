@@ -3,6 +3,11 @@ import kalonjiImage from './assets/images/kalonji_ingredient_1781621027237.jpg';
 import ashwagandhaImage from './assets/images/ashwagandha_ingredient_1781621049527.jpg';
 import moringaImage from './assets/images/moringa_ingredient_1781621068029.jpg';
 import gingerImage from './assets/images/ginger_ingredient_1781621087030.jpg';
+import saffronImage from './assets/images/tuneup_saffron_herb_1798655050083.jpg';
+import ginsengImage from './assets/images/ginseng_ingredient_1798657290047.jpg';
+import starterPackImage from './assets/images/tuneup_pack_starter_1798655048303.jpg';
+import couplePackImage from './assets/images/tuneup_pack_couple_1798655047901.jpg';
+import familyPackImage from './assets/images/tuneup_pack_family_1798655049064.jpg';
 
 export const TRUST_BADGES = [
   {
@@ -79,7 +84,7 @@ export const INGREDIENTS: Ingredient[] = [
       'Rich in carotenoid antioxidants, safeguarding optical health',
       'Refines skin health and natural vascular circulation',
     ],
-    image: 'https://images.unsplash.com/photo-1615485290382-441e4d049cb5?q=80&w=600&auto=format&fit=crop',
+    image: saffronImage,
   },
   {
     id: 'ginseng',
@@ -92,7 +97,7 @@ export const INGREDIENTS: Ingredient[] = [
       'Maintains clean executive focus and cognitive performance',
       'Sustains high athletic power and organic endurance',
     ],
-    image: 'https://images.unsplash.com/photo-1584017911766-d451b3d0e843?q=80&w=600&auto=format&fit=crop',
+    image: ginsengImage,
   },
   {
     id: 'ginger',
@@ -250,6 +255,8 @@ export const PRODUCT_PACKAGES: ProductPackage[] = [
     badge: 'Trial Friendly',
     capsuleCount: 60,
     duration: '1 Month Course',
+    image: starterPackImage,
+    barColor: 'forest',
   },
   {
     id: 'couple',
@@ -262,6 +269,8 @@ export const PRODUCT_PACKAGES: ProductPackage[] = [
     capsuleCount: 120,
     duration: '2 Months Course',
     popular: true,
+    image: couplePackImage,
+    barColor: 'amber',
   },
   {
     id: 'family',
@@ -273,6 +282,8 @@ export const PRODUCT_PACKAGES: ProductPackage[] = [
     badge: 'Max Savings (Free Delivery)',
     capsuleCount: 240,
     duration: '4 Months Course',
+    image: familyPackImage,
+    barColor: 'green',
   },
 ];
 
@@ -298,3 +309,16 @@ export const FAQS = [
     a: 'Yes, TUNE-UP+ is highly beneficial for elderly family members. Ingredients like Moringa, Ginger and Ashwagandha gently soothe inflamed joint tissues, build bone density, and support blood circulation. Since it is entirely natural, it does not interfere with conventional lifestyle medications. However, consult your family physician if they have special chronic conditions.'
   },
 ];
+
+export const CONTACT_DETAILS = {
+  brandName: 'TUNE-UP+',
+  tagline: 'Herbs of Foods',
+  phoneDisplay: '+92 304 2351501',
+  phoneHref: 'tel:+923042351501',
+  whatsappNumber: '923042351501',
+  email: 'tune.up.plus.herbal@gmail.com',
+  website: 'www.tuneupplus.com',
+  websiteHref: 'https://www.tuneupplus.com',
+  formSubmitEndpoint: 'https://formsubmit.co/tune.up.plus.herbal@gmail.com',
+  formSubmitAjaxEndpoint: 'https://formsubmit.co/ajax/tune.up.plus.herbal@gmail.com',
+};

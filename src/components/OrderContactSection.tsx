@@ -1,5 +1,16 @@
 import React, { useState } from 'react';
-import { Mail, Globe, MessageSquare, ShoppingCart, CheckCircle } from 'lucide-react';
+import {
+  Mail,
+  Globe,
+  MessageSquare,
+  ShoppingCart,
+  CheckCircle,
+  Phone,
+  Truck,
+  ShieldCheck,
+  Leaf,
+} from 'lucide-react';
+import { CONTACT_DETAILS } from '../data';
 
 interface OrderContactSectionProps {
   productImage: string;
@@ -8,6 +19,7 @@ interface OrderContactSectionProps {
 export default function OrderContactSection({ productImage }: OrderContactSectionProps) {
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
+  const [city, setCity] = useState('');
   const [email, setEmail] = useState('');
   const [address, setAddress] = useState('');
   const [nearby, setNearby] = useState('');
@@ -18,10 +30,9 @@ export default function OrderContactSection({ productImage }: OrderContactSectio
   const unitPrice = 6900;
   const totalPrice = quantity * unitPrice;
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!name.trim() || !phone.trim() || !address.trim()) {
-      alert('Meharbani karke Naam, Phone aur Address likhein!');
+    if (!name.trim() || !phone.trim() || !city.trim() || !address.trim()) {
       return;
     }
 
@@ -33,102 +44,167 @@ export default function OrderContactSection({ productImage }: OrderContactSectio
       const testCode = urlParams.get('test_event_code');
       const pixelOptions = testCode ? { test_event_code: testCode } : {};
 
-      (window as any).fbq('track', 'Purchase', {
-        value: totalPrice,
-        currency: 'PKR',
-        content_name: 'Tune-Up+ Organic Herbal Capsules',
-        content_type: 'product',
-        num_items: quantity
-      }, pixelOptions);
+      (window as any).fbq(
+        'track',
+        'Purchase',
+        {
+          value: totalPrice,
+          currency: 'PKR',
+          content_name: 'Tune-Up+ Organic Herbal Capsules',
+          content_type: 'product',
+          num_items: quantity,
+        },
+        pixelOptions
+      );
 
-      (window as any).fbq('track', 'Lead', {
-        content_name: 'Tune-Up+ Order Lead',
-        value: totalPrice,
-        currency: 'PKR'
-      }, pixelOptions);
+      (window as any).fbq(
+        'track',
+        'Lead',
+        {
+          content_name: 'Tune-Up+ Order Lead',
+          value: totalPrice,
+          currency: 'PKR',
+        },
+        pixelOptions
+      );
     }
 
-    setTimeout(() => {
-      setIsSubmitting(false);
-      setIsSubmitted(true);
+    try {
+      await fetch(CONTACT_DETAILS.formSubmitAjaxEndpoint, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          Name: name,
+          Phone: phone,
+          City: city,
+          email: email || 'N/A',
+          _replyto: email || undefined,
+          Address: address,
+          'Nearby Landmark': nearby || 'N/A',
+          Quantity: `${quantity} Pack(s)`,
+          'Total Price': `Rs. ${totalPrice.toLocaleString()}`,
+          _subject: `New Order from Tune-Up+ - Rs. ${totalPrice.toLocaleString()} (${name})`,
+          _template: 'box',
+        }),
+      });
+    } catch {
+      // Fallback confirmation & WhatsApp summary below
+    }
 
-      const message = `Assalam-o-Alaikum! Mene website par Tune-Up+ Order place kiya hai:\n\n👤 Naam: ${name}\n📞 Phone: ${phone}\n📧 Email: ${email || 'N/A'}\n🏠 Address: ${address}\n🔢 Quantity: ${quantity} Pack(s)\n💰 Total Price: Rs. ${totalPrice.toLocaleString()}`;
-      const waUrl = `https://wa.me/923042351501?text=${encodeURIComponent(message)}`;
-      window.open(waUrl, '_blank');
-    }, 400);
+    setIsSubmitting(false);
+    setIsSubmitted(true);
   };
 
+  const whatsappMessage = `Assalam-o-Alaikum! Mene website par Tune-Up+ Order place kiya hai:\n\nNaam: ${name}\nPhone: ${phone}\nCity: ${city}\nEmail: ${email || 'N/A'}\nAddress: ${address}${nearby ? `\nNear By: ${nearby}` : ''}\nQuantity: ${quantity} Pack(s)\nTotal Price: Rs. ${totalPrice.toLocaleString()}`;
+  const waConfirmUrl = `https://wa.me/${CONTACT_DETAILS.whatsappNumber}?text=${encodeURIComponent(
+    whatsappMessage
+  )}`;
+
   return (
-    <section id="contact" className="relative py-20 px-4 sm:px-6 lg:px-8 min-h-screen flex items-center justify-center overflow-hidden">
-      {/* Background image with dark transparent overlay */}
-      <div 
-        className="absolute inset-0 bg-cover bg-center bg-no-repeat transition-all duration-700 scale-105"
-        style={{ backgroundImage: `url(${productImage})` }}
-      />
-      <div className="absolute inset-0 bg-gradient-to-b from-[#081a0f]/90 via-[#0a2114]/85 to-[#06140c]/95 backdrop-blur-[3px]" />
+    <section
+      id="contact"
+      className="py-16 lg:py-20 bg-gradient-to-b from-white via-[#f4fbf6] to-[#edf7f1] scroll-mt-20"
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        <div className="text-center max-w-2xl mx-auto space-y-3">
+          <div className="inline-flex items-center gap-3 text-sm font-semibold text-[#0f4c2f]">
+            <span className="w-7 h-[1.5px] bg-[#1e7a48]" aria-hidden="true" />
+            <span>Cash On Delivery In Pakistan</span>
+            <span className="w-7 h-[1.5px] bg-[#1e7a48]" aria-hidden="true" />
+          </div>
+          <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#0f4c2f]">
+            Order Karein &amp; Rabta Karein
+          </h2>
+          <p className="text-sm sm:text-base text-[#4b5c52]">
+            Karachi, Lahore, Pindi, Faisalabad ya kisi bhi gaon me — parcel milne par hi cash ada karein!
+          </p>
+        </div>
 
-      <div className="relative z-10 max-w-6xl w-full mx-auto">
-        
-        {/* Split Layout: 50% Form | 50% Contact Info */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+          {/* Left: Clean White Order Form */}
+          <div className="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 border border-[#e3efe7] pharma-card-shadow">
+            <div className="mb-6">
+              <h3 className="font-display text-2xl font-bold text-[#0f4c2f]">
+                Order Karein
+              </h3>
+              <p className="text-sm text-[#4b5c52] mt-1">
+                Apni sehat ka pehla qadam rakhein
+              </p>
+            </div>
 
-          {/* LEFT SIDE (50%): Order Form */}
-          <div className="bg-white/10 backdrop-blur-xl border border-white/20 p-6 sm:p-8 rounded-[24px] shadow-2xl flex flex-col justify-between text-white hover:border-[#d4a743]/50 transition-all duration-300">
-            <div>
-              <div className="mb-6 space-y-1">
-                <div className="flex items-center gap-2">
-                  <span className="text-xl">📞</span>
-                  <h2 className="text-2xl sm:text-3xl font-serif font-black text-white tracking-tight">
-                    Order Karein
-                  </h2>
+            {isSubmitted ? (
+              <div className="py-8 text-center space-y-5 animate-fadeIn">
+                <div className="w-16 h-16 rounded-full bg-[#e6f4ea] text-[#0f4c2f] flex items-center justify-center mx-auto">
+                  <CheckCircle className="w-9 h-9" />
                 </div>
-                <p className="text-xs sm:text-sm text-emerald-200 font-medium">
-                  Apni sehat ka pehla qadam rakhein
-                </p>
-              </div>
+                <div className="space-y-2">
+                  <h4 className="font-display text-xl font-bold text-[#0f4c2f]">
+                    Aapka Order Confirmed!
+                  </h4>
+                  <p className="text-sm text-[#4b5c52]">
+                    Shukriya <strong className="text-[#0f4c2f]">{name}</strong>! Aapka order receive ho chuka hai.
+                  </p>
+                </div>
 
-              {isSubmitted ? (
-                <div className="space-y-6 py-6 text-center animate-fadeIn">
-                  <div className="w-16 h-16 bg-emerald-500/20 border border-emerald-400 rounded-full flex items-center justify-center mx-auto text-emerald-400">
-                    <CheckCircle className="w-10 h-10" />
-                  </div>
-                  <div className="space-y-2">
-                    <h3 className="text-xl font-serif font-black text-white">
-                      Aapka Order Confirmed! 🎉
-                    </h3>
-                    <p className="text-xs text-gray-200 leading-relaxed max-w-sm mx-auto">
-                      Shukriya <strong className="text-white">{name}</strong>! Aapka order receive ho chuka hai.
+                <div className="bg-[#f5fbf7] border border-[#dfece3] rounded-2xl p-4 text-left text-sm space-y-1.5 max-w-md mx-auto">
+                  <p className="text-[#4b5c52]">
+                    <strong className="text-[#0f4c2f]">Quantity:</strong> {quantity} Pack(s)
+                  </p>
+                  <p className="text-[#4b5c52]">
+                    <strong className="text-[#0f4c2f]">Total Bill:</strong>{' '}
+                    <span className="text-[#e0821e] font-bold tabular-nums">
+                      Rs. {totalPrice.toLocaleString()}
+                    </span>
+                  </p>
+                  <p className="text-[#4b5c52]">
+                    <strong className="text-[#0f4c2f]">City:</strong> {city}
+                  </p>
+                  <p className="text-[#4b5c52]">
+                    <strong className="text-[#0f4c2f]">Address:</strong> {address}
+                  </p>
+                  {nearby && (
+                    <p className="text-[#4b5c52]">
+                      <strong className="text-[#0f4c2f]">Near By:</strong> {nearby}
                     </p>
-                  </div>
+                  )}
+                </div>
 
-                  <div className="bg-white/10 border border-white/20 p-4 rounded-xl text-left text-xs space-y-2">
-                    <p className="text-gray-300"><strong className="text-white">Quantity:</strong> {quantity} Pack(s)</p>
-                    <p className="text-gray-300"><strong className="text-white">Total Bill:</strong> <span className="text-[#d4a743] font-black text-sm">Rs. {totalPrice.toLocaleString()}</span></p>
-                    <p className="text-gray-300"><strong className="text-white">Address:</strong> {address}</p>
-                    {nearby && <p className="text-gray-300"><strong className="text-white">Near By:</strong> {nearby}</p>}
-                  </div>
-
+                <div className="flex flex-col sm:flex-row gap-3 justify-center pt-2">
+                  <a
+                    href={waConfirmUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="bg-[#1e7a48] hover:bg-[#0f4c2f] text-white font-semibold px-6 py-3 rounded-full inline-flex items-center justify-center gap-2 text-sm transition-colors"
+                  >
+                    <MessageSquare className="w-4 h-4" />
+                    <span>Confirm on WhatsApp</span>
+                  </a>
                   <button
+                    type="button"
                     onClick={() => {
                       setIsSubmitted(false);
                       setName('');
                       setPhone('');
+                      setCity('');
                       setEmail('');
                       setAddress('');
                       setNearby('');
                       setQuantity(1);
                     }}
-                    className="w-full bg-[#d4a743] hover:bg-[#c29633] text-white py-3 rounded-xl font-bold text-sm transition-all shadow-lg"
+                    className="bg-[#f2f9f4] hover:bg-[#e3efe7] text-[#0f4c2f] font-semibold px-6 py-3 rounded-full text-sm transition-colors cursor-pointer"
                   >
-                    🔄 Ek Aur Order Place Karein
+                    Ek Aur Order Place Karein
                   </button>
                 </div>
-              ) : (
-                <form onSubmit={handleSubmit} className="space-y-4">
-                  
-                  {/* 1. Name */}
+              </div>
+            ) : (
+              <form onSubmit={handleSubmit} className="space-y-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-1">
-                    <label className="block text-xs font-bold text-white uppercase tracking-wider">
+                    <label className="block text-xs font-semibold text-[#0f4c2f]">
                       Name *
                     </label>
                     <input
@@ -137,14 +213,12 @@ export default function OrderContactSection({ productImage }: OrderContactSectio
                       placeholder="Apka naam likhein"
                       value={name}
                       onChange={(e) => setName(e.target.value)}
-                      className="w-full bg-white/10 text-white placeholder-gray-300 border border-white/30 focus:border-[#d4a743] focus:ring-2 focus:ring-[#d4a743]/50 focus:outline-none rounded-xl px-4 py-3 text-sm transition-all"
+                      className="w-full bg-[#f8fbf9] border border-[#d6e6dc] focus:border-[#0f4c2f] focus:bg-white rounded-xl px-4 py-2.5 text-sm text-[#111b15] outline-none transition-colors"
                     />
                   </div>
-
-                  {/* 2. Phone */}
                   <div className="space-y-1">
-                    <label className="block text-xs font-bold text-white uppercase tracking-wider">
-                      Phone *
+                    <label className="block text-xs font-semibold text-[#0f4c2f]">
+                      Phone / WhatsApp *
                     </label>
                     <input
                       type="tel"
@@ -152,42 +226,27 @@ export default function OrderContactSection({ productImage }: OrderContactSectio
                       placeholder="0300 1234567"
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
-                      className="w-full bg-white/10 text-white placeholder-gray-300 border border-white/30 focus:border-[#d4a743] focus:ring-2 focus:ring-[#d4a743]/50 focus:outline-none rounded-xl px-4 py-3 text-sm transition-all"
+                      className="w-full bg-[#f8fbf9] border border-[#d6e6dc] focus:border-[#0f4c2f] focus:bg-white rounded-xl px-4 py-2.5 text-sm text-[#111b15] outline-none transition-colors"
                     />
                   </div>
+                </div>
 
-                  {/* 3. Email */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-1">
-                    <label className="block text-xs font-bold text-white uppercase tracking-wider">
-                      Email
+                    <label className="block text-xs font-semibold text-[#0f4c2f]">
+                      City (Shehar) *
                     </label>
                     <input
-                      type="email"
-                      placeholder="name@example.com"
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      className="w-full bg-white/10 text-white placeholder-gray-300 border border-white/30 focus:border-[#d4a743] focus:ring-2 focus:ring-[#d4a743]/50 focus:outline-none rounded-xl px-4 py-3 text-sm transition-all"
-                    />
-                  </div>
-
-                  {/* 4. Address */}
-                  <div className="space-y-1">
-                    <label className="block text-xs font-bold text-white uppercase tracking-wider">
-                      Address *
-                    </label>
-                    <textarea
+                      type="text"
                       required
-                      rows={2}
-                      placeholder="Ghar ka pata aur shehar"
-                      value={address}
-                      onChange={(e) => setAddress(e.target.value)}
-                      className="w-full bg-white/10 text-white placeholder-gray-300 border border-white/30 focus:border-[#d4a743] focus:ring-2 focus:ring-[#d4a743]/50 focus:outline-none rounded-xl px-4 py-2.5 text-sm transition-all resize-none"
+                      placeholder="Apka shehar (e.g. Lahore, Karachi, Islamabad)"
+                      value={city}
+                      onChange={(e) => setCity(e.target.value)}
+                      className="w-full bg-[#f8fbf9] border border-[#d6e6dc] focus:border-[#0f4c2f] focus:bg-white rounded-xl px-4 py-2.5 text-sm text-[#111b15] outline-none transition-colors"
                     />
                   </div>
-
-                  {/* 5. Near By / Mashhoor Jaga */}
                   <div className="space-y-1">
-                    <label className="block text-xs font-bold text-white uppercase tracking-wider">
+                    <label className="block text-xs font-semibold text-[#0f4c2f]">
                       Near By (Qareebi Mashhoor Jaga)
                     </label>
                     <input
@@ -195,19 +254,46 @@ export default function OrderContactSection({ productImage }: OrderContactSectio
                       placeholder="Ghar/Dukaan ke qareeb mashhoor masjid, hospital ya chowk"
                       value={nearby}
                       onChange={(e) => setNearby(e.target.value)}
-                      className="w-full bg-white/10 text-white placeholder-gray-300 border border-white/30 focus:border-[#d4a743] focus:ring-2 focus:ring-[#d4a743]/50 focus:outline-none rounded-xl px-4 py-3 text-sm transition-all"
+                      className="w-full bg-[#f8fbf9] border border-[#d6e6dc] focus:border-[#0f4c2f] focus:bg-white rounded-xl px-4 py-2.5 text-sm text-[#111b15] outline-none transition-colors"
                     />
                   </div>
+                </div>
 
-                  {/* 5. Quantity Dropdown */}
+                <div className="space-y-1">
+                  <label className="block text-xs font-semibold text-[#0f4c2f]">
+                    Address (Ghar Ka Pata) *
+                  </label>
+                  <textarea
+                    required
+                    rows={2}
+                    placeholder="Ghar/Dukaan ka number, street, mohalla"
+                    value={address}
+                    onChange={(e) => setAddress(e.target.value)}
+                    className="w-full bg-[#f8fbf9] border border-[#d6e6dc] focus:border-[#0f4c2f] focus:bg-white rounded-xl px-4 py-2.5 text-sm text-[#111b15] outline-none transition-colors resize-none"
+                  />
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-1">
-                    <label className="block text-xs font-bold text-white uppercase tracking-wider">
+                    <label className="block text-xs font-semibold text-[#0f4c2f]">
+                      Email (Optional)
+                    </label>
+                    <input
+                      type="email"
+                      placeholder="name@example.com"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      className="w-full bg-[#f8fbf9] border border-[#d6e6dc] focus:border-[#0f4c2f] focus:bg-white rounded-xl px-4 py-2.5 text-sm text-[#111b15] outline-none transition-colors"
+                    />
+                  </div>
+                  <div className="space-y-1">
+                    <label className="block text-xs font-semibold text-[#0f4c2f]">
                       Quantity *
                     </label>
                     <select
                       value={quantity}
                       onChange={(e) => setQuantity(Number(e.target.value))}
-                      className="w-full bg-[#123820] text-white border border-white/30 focus:border-[#d4a743] focus:ring-2 focus:ring-[#d4a743]/50 focus:outline-none rounded-xl px-4 py-3 text-sm font-bold transition-all cursor-pointer"
+                      className="w-full bg-[#f8fbf9] border border-[#d6e6dc] focus:border-[#0f4c2f] focus:bg-white rounded-xl px-4 py-2.5 text-sm font-semibold text-[#0f4c2f] outline-none cursor-pointer"
                     >
                       <option value={1}>1 Pack - Rs. 6,900</option>
                       <option value={2}>2 Packs - Rs. 13,800</option>
@@ -216,143 +302,156 @@ export default function OrderContactSection({ productImage }: OrderContactSectio
                       <option value={5}>5 Packs - Rs. 34,500</option>
                     </select>
                   </div>
+                </div>
 
-                  {/* Auto-calculated Total Price */}
-                  <div className="bg-white/15 border border-white/20 p-3.5 rounded-xl flex items-center justify-between mt-2">
-                    <span className="text-xs font-bold text-white uppercase tracking-wider">Total Price:</span>
-                    <span className="text-xl font-black text-[#d4a743]">
-                      Rs. {totalPrice.toLocaleString()}
-                    </span>
+                <div className="bg-[#f2f9f4] border border-[#dcece1] rounded-2xl p-4 flex items-center justify-between">
+                  <div>
+                    <p className="text-xs font-semibold text-[#4b5c52]">Total Price (COD)</p>
+                    <p className="text-xs text-[#1e7a48] font-medium">
+                      Free Delivery Across Pakistan
+                    </p>
                   </div>
+                  <span className="font-display text-2xl font-bold text-[#0f4c2f] tabular-nums">
+                    Rs. {totalPrice.toLocaleString()}
+                  </span>
+                </div>
 
-                  {/* Submit Button */}
-                  <button
-                    type="submit"
-                    disabled={isSubmitting}
-                    className="w-full bg-[#d4a743] hover:bg-[#c29633] active:scale-[0.98] text-white font-black py-4 px-6 rounded-xl transition-all duration-300 shadow-xl flex items-center justify-center gap-2 text-base mt-4"
-                  >
-                    <ShoppingCart className="w-5 h-5" />
-                    <span>{isSubmitting ? 'Processing...' : '🛒 Order Now'}</span>
-                  </button>
-                </form>
-              )}
-            </div>
+                <button
+                  type="submit"
+                  disabled={isSubmitting}
+                  className="w-full bg-[#0f4c2f] hover:bg-[#1e7a48] text-white font-semibold py-3.5 px-6 rounded-full inline-flex items-center justify-center gap-2 shadow-md cursor-pointer disabled:opacity-60 animate-cta-pulse-5s cta-hover"
+                >
+                  <ShoppingCart className="w-4 h-4" />
+                  <span>{isSubmitting ? 'Processing...' : 'Order Now'}</span>
+                </button>
+              </form>
+            )}
           </div>
 
-          {/* RIGHT SIDE (50%): Contact Info */}
-          <div className="bg-white/10 backdrop-blur-xl border border-white/20 p-6 sm:p-8 rounded-[24px] shadow-2xl flex flex-col justify-between text-white hover:border-[#25d366]/50 transition-all duration-300">
-            <div className="space-y-6">
-              
-              {/* Heading */}
-              <div className="space-y-1">
-                <div className="flex items-center gap-2">
-                  <span className="text-xl">📞</span>
-                  <h2 className="text-2xl sm:text-3xl font-serif font-black text-white tracking-tight">
-                    Rabta Karein
-                  </h2>
+          {/* Right: Clean Support & Direct Contact Column */}
+          <div className="lg:col-span-5 flex flex-col justify-between bg-white rounded-3xl p-6 sm:p-8 border border-[#e3efe7] pharma-card-shadow space-y-6">
+            <div className="space-y-5">
+              <div className="flex items-center gap-4">
+                <div className="w-16 h-16 rounded-2xl overflow-hidden border border-[#e3efe7] bg-[#f5fbf7] shrink-0">
+                  <img
+                    src={productImage}
+                    alt="Tune-Up+ Bottle"
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover"
+                  />
                 </div>
-                <p className="text-xs sm:text-sm text-emerald-200 font-medium">
-                  Hum aapse rabte ke liye hamesha tayyar hain
-                </p>
+                <div>
+                  <h3 className="font-display text-2xl font-bold text-[#0f4c2f]">
+                    Rabta Karein
+                  </h3>
+                  <p className="text-sm text-[#4b5c52]">
+                    Hum aapse rabte ke liye hamesha tayyar hain
+                  </p>
+                </div>
               </div>
 
-              {/* Contact Info Items */}
-              <div className="space-y-4 pt-2">
-                
-                {/* Phone & Helpline */}
-                <a 
-                  href="tel:+923042351501" 
-                  className="flex items-center gap-4 p-4 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 hover:bg-white/20 hover:border-[#d4a743] hover:shadow-xl transition-all duration-300 group cursor-pointer"
+              <div className="divide-y divide-[#eef5f0]">
+                <a
+                  href={CONTACT_DETAILS.phoneHref}
+                  className="py-3.5 flex items-center gap-4 group"
                 >
-                  <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[#1a4d2e] to-[#2e6e47] border border-[#d4a743]/50 text-white flex items-center justify-center font-bold text-2xl shadow-lg group-hover:scale-110 transition-transform shrink-0">
-                    <span className="text-xl">📞</span>
+                  <div className="w-11 h-11 rounded-full bg-[#e8f5ec] text-[#0f4c2f] group-hover:bg-[#0f4c2f] group-hover:text-white flex items-center justify-center transition-colors shrink-0">
+                    <Phone className="w-5 h-5" />
                   </div>
                   <div className="min-w-0">
-                    <p className="text-[10px] font-black text-amber-200/90 uppercase tracking-widest">Helpline & Direct Call</p>
-                    <p className="text-base sm:text-lg font-black text-white group-hover:text-[#d4a743] transition-colors">+92 304 2351501</p>
+                    <p className="text-xs text-[#6b7c72] font-medium">
+                      Helpline &amp; Direct Call
+                    </p>
+                    <p className="text-base font-bold text-[#0f4c2f] tabular-nums">
+                      {CONTACT_DETAILS.phoneDisplay}
+                    </p>
                   </div>
                 </a>
 
-                {/* WhatsApp */}
-                <a 
-                  href="https://wa.me/923042351501?text=Assalam-o-Alaikum%20Tune-Up%2B%20Team%2C%20mujhe%20Tune-Up%2B%20capsules%20ke%20bare%20me%20rabta%20karna%20hai" 
-                  target="_blank" 
+                <a
+                  href={`https://wa.me/${CONTACT_DETAILS.whatsappNumber}?text=Assalam-o-Alaikum%20Tune-Up%2B%20Team%2C%20mujhe%20Tune-Up%2B%20capsules%20ke%20bare%20me%20rabta%20karna%20hai`}
+                  target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-4 p-4 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 hover:bg-white/20 hover:border-[#25d366] hover:shadow-xl transition-all duration-300 group cursor-pointer"
+                  className="py-3.5 flex items-center gap-4 group"
                 >
-                  <div className="w-12 h-12 rounded-xl bg-[#25d366] text-white flex items-center justify-center font-bold text-2xl shadow-lg group-hover:scale-110 transition-transform shrink-0">
-                    <MessageSquare className="w-6 h-6 fill-white" />
+                  <div className="w-11 h-11 rounded-full bg-[#e8f5ec] text-[#1e7a48] group-hover:bg-[#1e7a48] group-hover:text-white flex items-center justify-center transition-colors shrink-0">
+                    <MessageSquare className="w-5 h-5" />
                   </div>
                   <div className="min-w-0">
-                    <p className="text-[10px] font-black text-emerald-200 uppercase tracking-widest">WhatsApp Support (24/7)</p>
-                    <p className="text-base sm:text-lg font-black text-white group-hover:text-[#25d366] transition-colors">+92 304 2351501</p>
+                    <p className="text-xs text-[#6b7c72] font-medium">
+                      WhatsApp Support (24/7)
+                    </p>
+                    <p className="text-base font-bold text-[#0f4c2f] tabular-nums">
+                      {CONTACT_DETAILS.phoneDisplay}
+                    </p>
                   </div>
                 </a>
 
-                {/* Email */}
-                <a 
-                  href="mailto:tune.up.plus.herbal@gmail.com"
-                  className="flex items-center gap-4 p-4 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 hover:bg-white/20 hover:border-[#d4a743] hover:shadow-xl transition-all duration-300 group cursor-pointer"
+                <a
+                  href={`mailto:${CONTACT_DETAILS.email}`}
+                  className="py-3.5 flex items-center gap-4 group"
                 >
-                  <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[#d4a743] to-[#b38528] text-emerald-950 flex items-center justify-center font-bold text-xl shadow-lg group-hover:scale-110 transition-transform shrink-0">
-                    <Mail className="w-6 h-6 text-emerald-950" />
+                  <div className="w-11 h-11 rounded-full bg-[#fdf1e2] text-[#e0821e] group-hover:bg-[#e0821e] group-hover:text-white flex items-center justify-center transition-colors shrink-0">
+                    <Mail className="w-5 h-5" />
                   </div>
-                  <div className="min-w-0 break-all">
-                    <p className="text-[10px] font-black text-amber-200/90 uppercase tracking-widest">Official Email</p>
-                    <p className="text-xs sm:text-sm font-black text-white group-hover:text-[#d4a743] transition-colors">tune.up.plus.herbal@gmail.com</p>
+                  <div className="min-w-0">
+                    <p className="text-xs text-[#6b7c72] font-medium">Official Email</p>
+                    <p className="text-sm font-bold text-[#0f4c2f] break-all">
+                      {CONTACT_DETAILS.email}
+                    </p>
                   </div>
                 </a>
 
-                {/* Website */}
-                <a 
-                  href="https://www.tuneupplus.com" 
-                  target="_blank" 
+                <a
+                  href={CONTACT_DETAILS.websiteHref}
+                  target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-4 p-4 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 hover:bg-white/20 hover:border-emerald-400 hover:shadow-xl transition-all duration-300 group cursor-pointer"
+                  className="py-3.5 flex items-center gap-4 group"
                 >
-                  <div className="w-12 h-12 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold text-xl shadow-lg group-hover:scale-110 transition-transform shrink-0">
-                    <Globe className="w-6 h-6 text-white" />
+                  <div className="w-11 h-11 rounded-full bg-[#e8f5ec] text-[#0f4c2f] group-hover:bg-[#0f4c2f] group-hover:text-white flex items-center justify-center transition-colors shrink-0">
+                    <Globe className="w-5 h-5" />
                   </div>
                   <div className="min-w-0">
-                    <p className="text-[10px] font-black text-emerald-200 uppercase tracking-widest">Official Website</p>
-                    <p className="text-sm font-black text-white group-hover:text-emerald-300 transition-colors">www.tuneupplus.com</p>
+                    <p className="text-xs text-[#6b7c72] font-medium">
+                      Official Website
+                    </p>
+                    <p className="text-sm font-bold text-[#0f4c2f]">
+                      {CONTACT_DETAILS.website}
+                    </p>
                   </div>
                 </a>
-
               </div>
-
             </div>
 
-            {/* Direct WhatsApp CTA Button & Guarantee Badges */}
-            <div className="mt-8 pt-4 border-t border-white/15 space-y-4">
-              <a 
-                href="https://wa.me/923042351501?text=Assalam-o-Alaikum%20Tune-Up%2B%20Team%2C%20mujhe%20Tune-Up%2B%20capsules%20ke%20bare%20me%20rabta%20karna%20hai"
+            <div className="space-y-4 pt-2">
+              <a
+                href={`https://wa.me/${CONTACT_DETAILS.whatsappNumber}?text=Assalam-o-Alaikum%20Tune-Up%2B%20Team%2C%20mujhe%20Tune-Up%2B%20capsules%20ke%20bare%20me%20rabta%20karna%20hai`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full bg-gradient-to-r from-[#25d366] to-[#1da851] hover:from-[#20ba59] hover:to-[#178f43] active:scale-[0.98] text-white font-black py-4 px-6 rounded-2xl transition-all duration-300 shadow-2xl flex items-center justify-center gap-2 text-base border border-emerald-300/40 cursor-pointer animate-cta-shake"
+                className="w-full bg-[#1e7a48] hover:bg-[#0f4c2f] text-white font-semibold py-3.5 px-5 rounded-full inline-flex items-center justify-center gap-2 shadow-sm cta-hover"
               >
-                <MessageSquare className="w-5 h-5 fill-white shrink-0" />
-                <span>💬 Chat on WhatsApp (+92 304 2351501)</span>
+                <MessageSquare className="w-4 h-4" />
+                <span>Chat on WhatsApp ({CONTACT_DETAILS.phoneDisplay})</span>
               </a>
 
-              {/* Trust Features */}
-              <div className="grid grid-cols-3 gap-2 text-center text-[10px] font-extrabold text-amber-200/90 pt-1">
-                <div className="bg-black/20 p-2 rounded-xl border border-white/10">
-                  🚚 Free Delivery
-                </div>
-                <div className="bg-black/20 p-2 rounded-xl border border-white/10">
-                  💵 Cash on Delivery
-                </div>
-                <div className="bg-black/20 p-2 rounded-xl border border-white/10">
-                  🌿 100% Organic
-                </div>
+              <div className="grid grid-cols-3 gap-2 pt-2 border-t border-[#eef5f0] text-center text-[11px] font-semibold text-[#4b5c52]">
+                <span className="flex flex-col items-center gap-1">
+                  <Truck className="w-4 h-4 text-[#0f4c2f]" />
+                  Free Delivery
+                </span>
+                <span className="flex flex-col items-center gap-1">
+                  <ShieldCheck className="w-4 h-4 text-[#e0821e]" />
+                  Cash on Delivery
+                </span>
+                <span className="flex flex-col items-center gap-1">
+                  <Leaf className="w-4 h-4 text-[#1e7a48]" />
+                  100% Organic
+                </span>
               </div>
             </div>
-
           </div>
-
         </div>
-
       </div>
     </section>
   );

@@ -14,7 +14,7 @@ export interface Benefit {
   subtitle: string;
   description: string;
   iconName: string;
-  suitableFor: string[]; // 'Children' | 'Adults' | 'Elderly'
+  suitableFor: string[]; // '16+ Years' | 'Adults' | 'Seniors'
 }
 
 export interface Testimonial {
@@ -22,7 +22,7 @@ export interface Testimonial {
   name: string;
   age: number;
   city: string;
-  relation: string; // e.g., "Father of 3", "Business Owner"
+  relation: string;
   text: string;
   rating: number;
   date: string;
@@ -41,10 +41,17 @@ export interface ProductPackage {
   capsuleCount: number;
   duration: string;
   popular?: boolean;
+  image?: string;
+  barColor?: 'forest' | 'amber' | 'green' | 'gold';
 }
 
 export interface OrderItem {
   packageId: string;
+  quantity: number;
+}
+
+export interface CartItem {
+  pkg: ProductPackage;
   quantity: number;
 }
 
