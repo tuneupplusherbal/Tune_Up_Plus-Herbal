@@ -1,0 +1,5 @@
+[[redirects]]
+  from = "https://tuneupplus.netlify.app/*"
+  to = "https://www.tuneupherbal.com/:splat"
+  status = 301
+  force = true
