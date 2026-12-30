@@ -637,14 +637,42 @@ export default function App() {
           onInspectCertificate={() => openInspector(7)}
         />
 
-        {/* 4. Customer Testimonials (Exact Urdu RTL + English Reviews) */}
+        {/* 4. Customer Testimonials (Exact Urdu RTL + English Reviews with Google Icons & Hover Effects) */}
         <section id="testimonials" className="py-16 lg:py-20 scroll-mt-16">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
             <div className="text-center max-w-2xl mx-auto space-y-3">
-              <div className="inline-flex items-center gap-3 text-sm font-semibold text-[#0f4c2f]">
-                <span className="w-7 h-[1.5px] bg-[#1e7a48]" aria-hidden="true" />
+              <div className="inline-flex items-center gap-2.5 bg-white border border-[#dcece1] rounded-full px-4 py-1.5 shadow-sm text-sm font-semibold text-[#0f4c2f] cta-hover">
+                <svg
+                  viewBox="0 0 24 24"
+                  className="w-4 h-4 shrink-0"
+                  aria-hidden="true"
+                >
+                  <path
+                    fill="#4285F4"
+                    d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"
+                  />
+                  <path
+                    fill="#34A853"
+                    d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"
+                  />
+                  <path
+                    fill="#FBBC05"
+                    d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"
+                  />
+                  <path
+                    fill="#EA4335"
+                    d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"
+                  />
+                </svg>
                 <span>Google Verified Reviews · 4.9</span>
-                <span className="w-7 h-[1.5px] bg-[#1e7a48]" aria-hidden="true" />
+                <span className="inline-flex items-center gap-0.5 ml-0.5">
+                  {[...Array(5)].map((_, i) => (
+                    <Star
+                      key={i}
+                      className="w-3.5 h-3.5 text-[#f09a2b] fill-[#f09a2b]"
+                    />
+                  ))}
+                </span>
               </div>
               <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#0f4c2f]">
                 Hamare Khush-haal Customers
@@ -660,15 +688,21 @@ export default function App() {
                 return (
                   <article
                     key={review.id}
-                    className="bg-white rounded-2xl p-6 border border-[#e3efe7] pharma-card-shadow flex flex-col justify-between gap-5"
+                    className="group relative overflow-hidden bg-white rounded-2xl p-6 border border-[#e3efe7] pharma-card-shadow benefit-card-hover flex flex-col justify-between gap-5"
                   >
+                    {/* Subtle Google-colored accent bar sweeping across top on hover */}
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#4285F4] via-[#34A853] to-[#FBBC05] scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300"
+                    />
+
                     <div className="space-y-4">
-                      <div className="flex items-center justify-between pb-3 border-b border-[#eef5f0]">
+                      <div className="flex items-center justify-between gap-2 pb-3 border-b border-[#eef5f0]">
                         <div className="flex items-center gap-0.5">
                           {[...Array(5)].map((_, i) => (
                             <Star
                               key={i}
-                              className={`w-4 h-4 ${
+                              className={`w-4 h-4 transition-transform duration-200 group-hover:scale-110 ${
                                 i < review.rating
                                   ? 'text-[#e0821e] fill-[#e0821e]'
                                   : 'text-[#dceae0]'
@@ -676,7 +710,36 @@ export default function App() {
                             />
                           ))}
                         </div>
-                        <span className="text-xs text-[#6b7c72]">{review.date}</span>
+                        <div className="flex items-center gap-2 shrink-0">
+                          <span className="text-xs text-[#6b7c72]">{review.date}</span>
+                          <span
+                            className="w-7 h-7 rounded-full bg-[#f8fbf9] border border-[#e3efe7] flex items-center justify-center transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6 shadow-xs"
+                            title="Google Verified Review"
+                          >
+                            <svg
+                              viewBox="0 0 24 24"
+                              className="w-4 h-4"
+                              aria-label="Google Review"
+                            >
+                              <path
+                                fill="#4285F4"
+                                d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"
+                              />
+                              <path
+                                fill="#34A853"
+                                d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"
+                              />
+                              <path
+                                fill="#FBBC05"
+                                d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"
+                              />
+                              <path
+                                fill="#EA4335"
+                                d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"
+                              />
+                            </svg>
+                          </span>
+                        </div>
                       </div>
 
                       <p
@@ -689,13 +752,13 @@ export default function App() {
                       </p>
                     </div>
 
-                    <div className="pt-4 border-t border-[#eef5f0] flex items-center justify-between gap-3">
+                    <div className="pt-4 border-t border-[#eef5f0] flex items-center justify-between gap-3 group-hover:border-[#cce6d4] transition-colors">
                       <div className="flex items-center gap-3 min-w-0">
-                        <div className="w-10 h-10 rounded-full bg-[#0f4c2f] text-white font-display font-bold flex items-center justify-center shrink-0">
+                        <div className="w-10 h-10 rounded-full bg-[#0f4c2f] group-hover:bg-[#1e7a48] text-white font-display font-bold flex items-center justify-center shrink-0 transition-all duration-300 group-hover:scale-105 ring-2 ring-transparent group-hover:ring-[#a9d9b4]">
                           {review.name.charAt(0)}
                         </div>
                         <div className="min-w-0">
-                          <h4 className="text-sm font-bold text-[#0f4c2f] truncate">
+                          <h4 className="text-sm font-bold text-[#0f4c2f] group-hover:text-[#1e7a48] transition-colors truncate">
                             {review.name}
                           </h4>
                           <p className="text-xs text-[#4b5c52] truncate">
@@ -703,7 +766,13 @@ export default function App() {
                           </p>
                         </div>
                       </div>
-                      <CheckCircle className="w-4 h-4 text-[#1e7a48] shrink-0" />
+                      <span
+                        className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#1e7a48] bg-[#eef7f0] px-2.5 py-1 rounded-full shrink-0 transition-transform duration-200 group-hover:scale-105"
+                        title="Verified Customer"
+                      >
+                        <CheckCircle className="w-3.5 h-3.5" />
+                        <span className="hidden sm:inline">Verified</span>
+                      </span>
                     </div>
                   </article>
                 );

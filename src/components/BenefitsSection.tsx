@@ -11,6 +11,7 @@ import {
   FileCheck,
   Clock,
   ZoomIn,
+  ChevronRight,
 } from 'lucide-react';
 import { BENEFITS } from '../data';
 import pcsirImg from '../assets/images/pcsir_certificate_report_1786021131619.jpg';
@@ -130,7 +131,7 @@ export default function BenefitsSection({
         </div>
 
         {/* 2-Up Horizontal Cards (exact match to Our Mission / Our Vision in reference screenshot 1) */}
-        <div id="quality" className="grid grid-cols-1 md:grid-cols-2 gap-6 scroll-mt-24">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {/* Card 1: PCSIR Lab Tested */}
           <button
             type="button"
@@ -275,41 +276,86 @@ export default function BenefitsSection({
           </div>
         </div>
 
-        {/* 4-Column White Lab Results / Proof Bar (exact match to bottom white stats strip in reference templates) */}
-        <div className="bg-white rounded-2xl border border-[#e3efe7] pharma-card-shadow p-4 sm:p-6">
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-0 lg:divide-x divide-[#e3efe7]">
-            <div className="text-center lg:px-6 py-2 rounded-xl hover:bg-[#f4fbf6] transition-colors space-y-1">
-              <p className="font-display text-2xl sm:text-3xl font-bold text-[#0f4c2f] tabular-nums">
-                Pass
-              </p>
-              <p className="text-xs font-semibold text-[#4b5c52]">
-                Arsenic &amp; Lead — Not Detected
-              </p>
+        {/* Full Official PCSIR Lab Tested Proof Section */}
+        <div id="quality" className="scroll-mt-24 pt-4 space-y-6">
+          <div className="text-center max-w-2xl mx-auto space-y-3">
+            <span className="inline-flex items-center gap-1.5 bg-[#e6f0ea] text-[#0f4c2f] border border-[#cce2d3] text-[11px] font-bold tracking-wide uppercase px-3.5 py-1.5 rounded-full">
+              <FileCheck className="w-3.5 h-3.5 text-[#1e7a48]" />
+              PCSIR GOVERNMENT APPROVED LAB VERIFIED
+            </span>
+            <h3 className="font-display text-3xl sm:text-4xl font-bold text-[#0f4c2f] flex items-center justify-center gap-2.5">
+              <span>PCSIR Lab Tested</span>
+            </h3>
+            <p className="text-sm sm:text-base text-[#4b5c52] leading-relaxed">
+              Tune-Up+ PCSIR Laboratories Lahore mein test shuda. Heavy metals (Arsenic, Lead, Cadmium, Mercury) aur bacteria (E. coli, Salmonella) se pak paya gaya.
+            </p>
+          </div>
+
+          <div className="max-w-4xl mx-auto bg-white rounded-3xl border border-[#dcece1] pharma-card-shadow benefit-card-hover p-3 sm:p-5 space-y-4">
+            <button
+              type="button"
+              onClick={onInspectCertificate}
+              className="group relative block w-full overflow-hidden rounded-2xl border border-[#e3efe7] bg-[#f8fbf9] cursor-pointer"
+              aria-label="Click to zoom official PCSIR test report"
+            >
+              <img
+                src={pcsirImg}
+                alt="PCSIR Laboratories Complex Lahore Official Test Report for Tune-Up+ Herbal Capsules"
+                loading="lazy"
+                decoding="async"
+                className="w-full h-auto object-contain transition-transform duration-500 group-hover:scale-[1.02]"
+              />
+              <span className="absolute bottom-3 right-3 bg-white/95 text-[#0f4c2f] border border-[#cde0d3] text-xs font-semibold px-3 py-1.5 rounded-full inline-flex items-center gap-1.5 shadow-sm transition-transform duration-200 group-hover:scale-105">
+                <ZoomIn className="w-3.5 h-3.5 text-[#e0821e]" />
+                Zoom Report
+              </span>
+            </button>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              <div className="bg-[#eef7f0] border border-[#c8e4cf] rounded-xl px-3.5 py-2.5 text-center transition-transform duration-200 hover:-translate-y-0.5">
+                <p className="text-[10px] font-bold tracking-wider text-[#4b5c52] uppercase">
+                  Arsenic &amp; Lead
+                </p>
+                <p className="text-xs sm:text-[13px] font-bold text-[#0f4c2f] mt-0.5">
+                  Not Detected (Pass)
+                </p>
+              </div>
+              <div className="bg-[#eef7f0] border border-[#c8e4cf] rounded-xl px-3.5 py-2.5 text-center transition-transform duration-200 hover:-translate-y-0.5">
+                <p className="text-[10px] font-bold tracking-wider text-[#4b5c52] uppercase">
+                  Mercury &amp; Cadmium
+                </p>
+                <p className="text-xs sm:text-[13px] font-bold text-[#0f4c2f] mt-0.5">
+                  Not Detected (Pass)
+                </p>
+              </div>
+              <div className="bg-[#eef7f0] border border-[#c8e4cf] rounded-xl px-3.5 py-2.5 text-center transition-transform duration-200 hover:-translate-y-0.5">
+                <p className="text-[10px] font-bold tracking-wider text-[#4b5c52] uppercase">
+                  E. Coli &amp; Salmonella
+                </p>
+                <p className="text-xs sm:text-[13px] font-bold text-[#0f4c2f] mt-0.5">
+                  Absent (100% Safe)
+                </p>
+              </div>
+              <div className="bg-[#fdf6ea] border border-[#ebd4ae] rounded-xl px-3.5 py-2.5 text-center transition-transform duration-200 hover:-translate-y-0.5">
+                <p className="text-[10px] font-bold tracking-wider text-[#6e522d] uppercase">
+                  Steroid Test
+                </p>
+                <p className="text-xs sm:text-[13px] font-bold text-[#8a5210] mt-0.5">
+                  100% Steroid Free
+                </p>
+              </div>
             </div>
-            <div className="text-center lg:px-6 py-2 rounded-xl hover:bg-[#f4fbf6] transition-colors space-y-1">
-              <p className="font-display text-2xl sm:text-3xl font-bold text-[#0f4c2f] tabular-nums">
-                Pass
-              </p>
-              <p className="text-xs font-semibold text-[#4b5c52]">
-                Mercury &amp; Cadmium — Not Detected
-              </p>
-            </div>
-            <div className="text-center lg:px-6 py-2 rounded-xl hover:bg-[#f4fbf6] transition-colors space-y-1">
-              <p className="font-display text-2xl sm:text-3xl font-bold text-[#0f4c2f] tabular-nums">
-                Absent
-              </p>
-              <p className="text-xs font-semibold text-[#4b5c52]">
-                E. coli &amp; Salmonella — 100% Safe
-              </p>
-            </div>
-            <div className="text-center lg:px-6 py-2 rounded-xl hover:bg-[#fdf7ef] transition-colors space-y-1">
-              <p className="font-display text-2xl sm:text-3xl font-bold text-[#e0821e] tabular-nums">
-                0%
-              </p>
-              <p className="text-xs font-semibold text-[#4b5c52]">
-                Steroid Test — 100% Steroid Free
-              </p>
-            </div>
+          </div>
+
+          <div className="flex justify-center pt-2">
+            <button
+              type="button"
+              onClick={onOrderClick}
+              className="group bg-[#0f4c2f] hover:bg-[#1e7a48] text-white font-semibold text-sm sm:text-base px-7 py-3.5 rounded-xl inline-flex items-center gap-2 shadow-lg cursor-pointer animate-cta-pulse-5s cta-hover"
+            >
+              <span>Abhi Order Karein (Order Now)</span>
+              <ChevronRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
+            </button>
           </div>
         </div>
       </div>
