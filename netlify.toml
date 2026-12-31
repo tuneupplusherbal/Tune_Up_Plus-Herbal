@@ -25,3 +25,8 @@
   to = "https://www.tuneupherbal.com/:splat"
   status = 301
   force = true
+# React/Vite SPA fallback
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
