@@ -1,1 +1,5 @@
+https://tuneupplus.netlify.app/ https://www.tuneupherbal.com/ 301!
+https://tuneupplus.netlify.app/* https://www.tuneupherbal.com/:splat 301!
+http://tuneupplus.netlify.app/ https://www.tuneupherbal.com/ 301!
+http://tuneupplus.netlify.app/* https://www.tuneupherbal.com/:splat 301!
 /* /index.html 200
